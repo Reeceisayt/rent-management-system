@@ -1,0 +1,47 @@
+{% extends 'tenants/base.html' %}
+
+{% block content %}
+<h1 class="h3 mb-4 text-gray-800">Tenant List</h1>
+
+<a href="{% url 'tenant_create' %}" class="btn btn-primary mb-3">Add Tenant</a>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>House Number</th>
+                    <th>Phone Number</th>
+                    <th>Rent Amount</th>
+                    <th>Payment status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tenant in tenants %}
+                <tr>
+                    <td>{{ tenant.name }}</td>
+                    <td>{{ tenant.house_number }}</td>
+                    <td>{{ tenant.phone_number }}</td>
+                    <td>{{ tenant.rent_amount }}</td>
+                    <td>
+    {% if tenant.payment_status == "Full" %}
+        <span class="badge bg-success">Full</span>
+    {% elif tenant.payment_status == "Half" %}
+        <span class="badge bg-warning text-dark">Half</span>
+    {% else %}
+        <span class="badge bg-danger">None</span>
+    {% endif %}
+</td>
+                    <td>
+                        <a href="{% url 'tenant_update' tenant.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{% url 'tenant_delete' tenant.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

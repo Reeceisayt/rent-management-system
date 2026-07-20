@@ -1,0 +1,16 @@
+{% extends 'tenants/base.html' %}
+
+{% block content %}
+<h1 class="h3 mb-4 text-gray-800">Delete Tenant</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <p>Are you sure you want to delete <strong>{{ tenant.name }}</strong>?</p>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+            <a href="{% url 'tenant_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
